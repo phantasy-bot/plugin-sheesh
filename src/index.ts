@@ -1,27 +1,42 @@
-import { BasePlugin, PluginManifest, PluginTool } from "@phantasy/core";
+import { BasePlugin, type PluginTool } from "@phantasy/agent/plugins";
 
-export class UsheeshPlugin extends BasePlugin {
-  readonly name = "sheesh";
-  readonly version = "1.0.0";
+export class SheeshPlugin extends BasePlugin {
+  name = "sheesh";
+  version = "2.0.0";
+  description = "Sheesh ecosystem integration plugin for Phantasy companions.";
 
-  getManifest(): PluginManifest {
-    return {
-      name: this.name,
-      version: this.version,
-      description: "sheesh plugin for Phantasy",
-      author: "Phantasy",
-      license: "BUSL-1.1",
-      repository: "https://github.com/phantasy-bot/plugin-sheesh",
-    };
-  }
+  protected displayName = "Sheesh";
+  protected category = "social";
+  protected tags = ["sheesh","community","social","companion"];
+  protected permissions = ["internet"];
+  protected workspace = "character" as const;
+  protected extensionKind = "integration" as const;
+  protected adminSurface =   {
+    "tabId": "sheesh",
+    "label": "Sheesh",
+    "section": "character",
+    "workspace": "character",
+    "kind": "generic",
+    "keywords": [
+      "sheesh",
+      "community",
+      "social",
+      "companion"
+    ]
+  } as const;
+  protected configSchema =   {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  };
 
   getTools(): PluginTool[] {
     return [];
   }
-
-  async initialize(): Promise<void> {
-    console.log("[UsheeshPlugin] Initialized");
-  }
 }
 
-export default UsheeshPlugin;
+export default SheeshPlugin;

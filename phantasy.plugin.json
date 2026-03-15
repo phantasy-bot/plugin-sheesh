@@ -1,0 +1,21 @@
+{
+  "name": "@phantasy/plugin-sheesh",
+  "version": "2.0.0",
+  "description": "Sheesh ecosystem integration plugin for Phantasy companions.",
+  "displayName": "Sheesh",
+  "workspace": "character",
+  "extensionKind": "integration",
+  "adminSurface": {
+    "tabId": "sheesh",
+    "label": "Sheesh",
+    "section": "character",
+    "workspace": "character",
+    "kind": "generic",
+    "keywords": [
+      "sheesh",
+      "community",
+      "social",
+      "companion"
+    ]
+  }
+}
